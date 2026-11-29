@@ -1,0 +1,61 @@
+{"session": "long60", "turn": 1, "input": "look around"}
+{"session": "long60", "turn": 2, "input": "take brass lantern"}
+{"session": "long60", "turn": 3, "input": "go east"}
+{"session": "long60", "turn": 4, "input": "take copper lantern"}
+{"session": "long60", "turn": 5, "input": "go west"}
+{"session": "long60", "turn": 6, "input": "go north"}
+{"session": "long60", "turn": 7, "input": "look around"}
+{"session": "long60", "turn": 8, "input": "go west"}
+{"session": "long60", "turn": 9, "input": "talk to bramwell"}
+{"session": "long60", "turn": 10, "input": "check inventory"}
+{"session": "long60", "turn": 11, "input": "go east"}
+{"session": "long60", "turn": 12, "input": "go south"}
+{"session": "long60", "turn": 13, "input": "take coiled rope"}
+{"session": "long60", "turn": 14, "input": "drop coiled rope"}
+{"session": "long60", "turn": 15, "input": "go north"}
+{"session": "long60", "turn": 16, "input": "go west"}
+{"session": "long60", "turn": 17, "input": "buy copper key"}
+{"session": "long60", "turn": 18, "input": "sell copper lantern"}
+{"session": "long60", "turn": 19, "input": "buy prism oil"}
+{"session": "long60", "turn": 20, "input": "go east"}
+{"session": "long60", "turn": 21, "input": "use copper key on east"}
+{"session": "long60", "turn": 22, "input": "go east"}
+{"session": "long60", "turn": 23, "input": "look around"}
+{"session": "long60", "turn": 24, "input": "take silver compass"}
+{"session": "long60", "turn": 25, "input": "go north"}
+{"session": "long60", "turn": 26, "input": "look around"}
+{"session": "long60", "turn": 27, "input": "take star key"}
+{"session": "long60", "turn": 28, "input": "check inventory"}
+{"session": "long60", "turn": 29, "input": "go south"}
+{"session": "long60", "turn": 30, "input": "go west"}
+{"session": "long60", "turn": 31, "input": "go west"}
+{"session": "long60", "turn": 32, "input": "sell silver compass"}
+{"session": "long60", "turn": 33, "input": "buy herbal tonic"}
+{"session": "long60", "turn": 34, "input": "talk to bramwell"}
+{"session": "long60", "turn": 35, "input": "go east"}
+{"session": "long60", "turn": 36, "input": "go east"}
+{"session": "long60", "turn": 37, "input": "go north"}
+{"session": "long60", "turn": 38, "input": "go south"}
+{"session": "long60", "turn": 39, "input": "use star key on up"}
+{"session": "long60", "turn": 40, "input": "go up"}
+{"session": "long60", "turn": 41, "input": "take amber lens"}
+{"session": "long60", "turn": 42, "input": "use herbal tonic"}
+{"session": "long60", "turn": 43, "input": "look around"}
+{"session": "long60", "turn": 44, "input": "go down"}
+{"session": "long60", "turn": 45, "input": "go west"}
+{"session": "long60", "turn": 46, "input": "go west"}
+{"session": "long60", "turn": 47, "input": "sell amber lens"}
+{"session": "long60", "turn": 48, "input": "go east"}
+{"session": "long60", "turn": 49, "input": "go east"}
+{"session": "long60", "turn": 50, "input": "go up"}
+{"session": "long60", "turn": 51, "input": "go down"}
+{"session": "long60", "turn": 52, "input": "go west"}
+{"session": "long60", "turn": 53, "input": "go south"}
+{"session": "long60", "turn": 54, "input": "go east"}
+{"session": "long60", "turn": 55, "input": "take sea biscuit"}
+{"session": "long60", "turn": 56, "input": "go west"}
+{"session": "long60", "turn": 57, "input": "go north"}
+{"session": "long60", "turn": 58, "input": "go east"}
+{"session": "long60", "turn": 59, "input": "go up"}
+{"session": "long60", "turn": 60, "input": "use sea biscuit"}
+

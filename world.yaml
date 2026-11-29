@@ -1,0 +1,174 @@
+start:
+  room: boathouse
+  health: 10
+  coins: 6
+  inventory: []
+
+rooms:
+  boathouse:
+    name: Stormy Boathouse
+    description: Salt spray rattles the timber shutters of the boathouse. Wooden oars lean beside coiled tackle, and stone steps climb north toward the courtyard.
+    exits:
+      north: courtyard
+      east: tide_cellar
+    items:
+      - brass_lantern
+      - coiled_rope
+
+  tide_cellar:
+    name: Tide Cellar
+    description: Cool seawater laps against mossy flagstones below the cliff. Iron-bound crates sit beside a workbench, and a narrow archway leads west to the boathouse.
+    exits:
+      west: boathouse
+    items:
+      - copper_lantern
+      - sea_biscuit
+
+  courtyard:
+    name: Windy Courtyard
+    description: Slate flagstones glisten under swirling mist. A lantern-lit market stall stands west, a heavy oak door faces east into the Keeper's Hall, and stone steps descend south to the boathouse.
+    exits:
+      south: boathouse
+      west: market_stall
+      east: keepers_hall
+    locked:
+      east: copper_key
+    items:
+      - stone_sundial
+
+  market_stall:
+    name: Bramwell's Provision Stall
+    description: Strings of dried herbs and brass trinkets sway beneath a canvas awning. Bramwell the tinker tends a neat wooden counter beside the eastern exit back to the courtyard.
+    exits:
+      east: courtyard
+    items: []
+
+  keepers_hall:
+    name: Keeper's Hall
+    description: Tall charts of coastal reefs hang along curved stone walls. A barred spiral staircase winds upward, an arched doorway leads north into the library, and the oak door opens west to the courtyard.
+    exits:
+      west: courtyard
+      north: chart_library
+      up: misty_gallery
+    locked:
+      up: star_key
+    items:
+      - silver_compass
+
+  chart_library:
+    name: Chart Library
+    description: Cedar shelves hold rolled sea maps and brass dividers. Dust motes drift above a reading desk, and an arched doorway returns south to the Keeper's Hall.
+    exits:
+      south: keepers_hall
+    items:
+      - star_key
+
+  misty_gallery:
+    name: Misty Gallery
+    description: Freezing sea gusts whistle through unglazed stone arches. A steep iron ladder climbs up into the Beacon Tower, and spiral stairs descend to the Keeper's Hall.
+    exits:
+      down: keepers_hall
+      up: beacon_tower
+    hazard_damage: 2
+    items:
+      - amber_lens
+
+  beacon_tower:
+    name: Beacon Tower
+    description: A glass cupola crowns the lighthouse above churning dark waves. At the center stands an unlit bronze brazier ringed by mirror mounts, and an iron ladder leads down to the gallery.
+    exits:
+      down: misty_gallery
+    items:
+      - beacon_brazier
+
+items:
+  brass_lantern:
+    name: brass lantern
+    portable: true
+    price: 4
+    description: A sturdy brass storm lantern with a clean glass chimney.
+  coiled_rope:
+    name: coiled rope
+    portable: true
+    price: 2
+    description: Thirty feet of tarred hemp rope coiled neatly.
+  copper_lantern:
+    name: copper lantern
+    portable: true
+    price: 4
+    description: A tarnished copper lantern that smells faintly of tallow.
+  sea_biscuit:
+    name: sea biscuit
+    portable: true
+    price: 2
+    consumable: true
+    heal: 2
+    description: A hard-baked sailor's biscuit infused with honey and oats. Restores 2 health when eaten.
+  stone_sundial:
+    name: stone sundial
+    portable: false
+    price: 0
+    description: A heavy carved granite sundial bolted firmly into the courtyard flagstones.
+  silver_compass:
+    name: silver compass
+    portable: true
+    price: 6
+    description: A pocket navigation compass with an engraved silver casing.
+  star_key:
+    name: star key
+    portable: true
+    price: 4
+    unlocks:
+      room: keepers_hall
+      direction: up
+    description: A slender steel key stamped with an eight-pointed star.
+  amber_lens:
+    name: amber lens
+    portable: true
+    price: 6
+    description: A polished golden-amber optical lens etched with lighthouse markings.
+  beacon_brazier:
+    name: beacon brazier
+    portable: false
+    price: 0
+    description: The lighthouse's great bronze brazier, cold and waiting for fuel.
+  copper_key:
+    name: copper key
+    portable: true
+    price: 4
+    unlocks:
+      room: courtyard
+      direction: east
+    description: A heavy copper key etched with an oak-leaf crest.
+  prism_oil:
+    name: prism oil
+    portable: true
+    price: 3
+    consumable: true
+    lights_beacon: true
+    target: beacon_brazier
+    description: A sealed flask of refined lighthouse oil that burns bright through sea fog.
+  herbal_tonic:
+    name: herbal tonic
+    portable: true
+    price: 3
+    consumable: true
+    heal: 4
+    description: A small glass vial of warm ginger and coastal sage tonic. Restores 4 health when drunk.
+
+shopkeeper:
+  id: bramwell
+  name: Bramwell
+  room: market_stall
+  personality: jovial, meticulous, proud of his coastal wares, never gives discounts
+  stock:
+    copper_key: 4
+    prism_oil: 3
+    herbal_tonic: 3
+  buys_at: half price, rounded down
+
+win:
+  room: beacon_tower
+  requires:
+    flag: beacon_lit
+

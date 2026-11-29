@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>The Brassbell Lighthouse — AI Game Master</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a href="#command-input" class="skip-link">Skip to command input</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>The Brassbell Lighthouse</h1>
+      <p class="subtitle">A deterministic-rules, AI-narrated text adventure</p>
+    </div>
+    <nav class="controls" aria-label="Game controls">
+      <button type="button" id="new-game-btn" class="btn btn-primary">New game</button>
+      <button type="button" id="save-btn" class="btn">Save</button>
+      <button type="button" id="load-btn" class="btn">Load</button>
+      <button
+        type="button"
+        id="debug-toggle-btn"
+        class="btn"
+        aria-expanded="false"
+        aria-controls="debug-panel"
+      >
+        Debug panel
+      </button>
+    </nav>
+  </header>
+
+  <div class="workspace">
+    <main class="play-column">
+      <section class="story-container" aria-labelledby="story-heading">
+        <h2 id="story-heading" class="visually-hidden">Adventure Story</h2>
+
+        <div id="story-log" class="story-log" aria-live="polite" aria-relevant="additions">
+          <!-- Intro / turns rendered here -->
+        </div>
+
+        <div id="thinking-banner" class="status-banner thinking" role="status" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Storyteller is thinking&hellip; <strong id="elapsed-timer">0.0s</strong></span>
+        </div>
+
+        <div id="error-banner" class="status-banner error" role="alert" hidden>
+          <span id="error-text">The storyteller lost their train of thought. Try again.</span>
+          <button type="button" id="retry-btn" class="btn btn-small">Retry</button>
+        </div>
+
+        <div id="gameover-banner" class="status-banner gameover" role="status" hidden>
+          <div id="gameover-text"></div>
+          <button type="button" id="gameover-new-btn" class="btn btn-primary">New game</button>
+        </div>
+      </section>
+
+      <form id="command-form" class="command-form" aria-labelledby="command-label">
+        <label id="command-label" for="command-input" class="command-label">
+          What do you do next?
+        </label>
+        <div class="command-row">
+          <input
+            type="text"
+            id="command-input"
+            name="command"
+            autocomplete="off"
+            enterkeyhint="send"
+            placeholder="e.g. take the brass lantern and go north"
+            aria-describedby="command-hint"
+            required
+          >
+          <button type="submit" id="send-btn" class="btn btn-primary">Send</button>
+        </div>
+        <p id="command-hint" class="hint-text">
+          Press Enter to send. Plain English works: move, take, drop, use, look, inventory, talk, or trade.
+        </p>
+      </form>
+    </main>
+
+    <aside class="state-column" aria-labelledby="state-heading">
+      <h2 id="state-heading">Keeper Status</h2>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Room</span>
+          <strong id="stat-room" class="stat-value">&mdash;</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Status</span>
+          <strong id="stat-status" class="stat-value status-pill">playing</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Health</span>
+          <strong id="stat-health" class="stat-value">10 / 10</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Coins</span>
+          <strong id="stat-coins" class="stat-value">6</strong>
+        </div>
+      </div>
+
+      <section class="panel-block" aria-labelledby="room-desc-heading">
+        <h3 id="room-desc-heading">Current Surroundings</h3>
+        <p id="room-description" class="room-desc"></p>
+        <div class="sub-block">
+          <span class="sub-label">Exits:</span>
+          <ul id="exits-list" class="chip-list"></ul>
+        </div>
+        <div class="sub-block">
+          <span class="sub-label">Visible items:</span>
+          <ul id="room-items-list" class="chip-list"></ul>
+        </div>
+      </section>
+
+      <section class="panel-block" aria-labelledby="inv-heading">
+        <h3 id="inv-heading">Inventory (<span id="inv-count">0 / 5</span>)</h3>
+        <ul id="inventory-list" class="item-list"></ul>
+      </section>
+
+      <section id="shop-panel" class="panel-block" aria-labelledby="shop-heading" hidden>
+        <h3 id="shop-heading">Bramwell's Stall</h3>
+        <p id="shop-note" class="hint-text"></p>
+        <ul id="shop-list" class="item-list"></ul>
+      </section>
+
+      <section class="panel-block" aria-labelledby="flags-heading">
+        <h3 id="flags-heading">World Flags</h3>
+        <ul id="flags-list" class="chip-list"></ul>
+      </section>
+    </aside>
+
+    <aside id="debug-panel" class="debug-column" aria-labelledby="debug-heading" hidden>
+      <div class="debug-header">
+        <h2 id="debug-heading">Developer Debug Log</h2>
+        <span id="debug-session-id" class="mono-tag"></span>
+      </div>
+      <div id="debug-entries" class="debug-entries">
+        <p class="hint-text">Play a turn to inspect parser output, rule validation, and timings.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Save Game Modal -->
+  <dialog id="save-dialog" aria-labelledby="save-dialog-title">
+    <h1 id="save-dialog-title">Save Game</h1>
+    <form id="save-form" class="dialog-form">
+      <div class="field">
+        <label for="save-name-input">Save slot name</label>
+        <input
+          type="text"
+          id="save-name-input"
+          name="save_name"
+          maxlength="64"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          autofocus
+        >
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="save-cancel-btn" class="btn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Load Game Modal -->
+  <dialog id="load-dialog" aria-labelledby="load-dialog-title" closedby="any">
+    <h1 id="load-dialog-title">Load Saved Game</h1>
+    <div id="saves-container" class="saves-container"></div>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn">Close</button>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
+

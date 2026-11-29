@@ -1,0 +1,24 @@
+take brass lantern
+go east
+take copper lantern
+take sea biscuit
+go west
+go north
+go west
+buy copper key
+sell copper lantern
+buy prism oil
+go east
+use copper key on east
+go east
+take silver compass
+go north
+drop copper key
+take star key
+go south
+use star key on up
+go up
+use sea biscuit
+go up
+use prism oil on beacon brazier
+

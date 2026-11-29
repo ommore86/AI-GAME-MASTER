@@ -83,4 +83,4 @@ Measured with `python -m eval.run_eval` (`MOCK_LLM=1`, Windows AMD64, Python 3.1
 ---
 
 ## Screenshots
-- *Add screenshots of: (1) Initial play screen + Keeper Status panel, (2) Shopkeeper stall + Debug panel open, (3) Win state banner.*
+<img width="1851" height="970" alt="image" src="https://github.com/user-attachments/assets/42352283-ac70-4f03-a346-e1c956375336" />

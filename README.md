@@ -2,8 +2,6 @@
 
 An original, family-friendly text adventure engine where players type free-form natural language, a local OpenAI-compatible LLM (`qwen3:4b`) parses intent and narrates the story, and deterministic Python code guarantees zero rule violations.
 
-- **Demo video**: `<ADD_UNLISTED_YOUTUBE_OR_GDRIVE_LINK_HERE>` *(see [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for the 3-minute recording outline)*
-
 ---
 
 ## Quick Start (5 Commands or Fewer)
